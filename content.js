@@ -21,29 +21,47 @@
     }
 
     const withoutText = source.replace(/\\(?:text(?:bf|it|rm|sf|tt)?|mathrm|operatorname)\s*\{[^{}]*\}/g, ' ');
-    const remainder = withoutText.replace(/\\[A-Za-z]+/g, ' ');
+    let remainder = withoutText.replace(/\\[A-Za-z]+/g, ' ');
+    let previous;
+
+    do {
+      previous = remainder;
+      remainder = remainder.replace(/\{[^{}]*\}/g, ' ');
+    } while (remainder !== previous);
+
     return !/(?:^|[^A-Za-z])[A-Za-z]{2,}(?:[^A-Za-z]|$)/.test(remainder);
   }
 
   function renderBareTextNode(textNode) {
     const text = textNode.nodeValue;
-    const source = text.trim();
-
-    if (!isLikelyBareMath(source)) {
-      return;
-    }
-
-    const math = makeMathElement(source, false, text);
-
-    if (!math) {
-      return;
-    }
-
-    math.classList.add('latexbot-bare');
-    const start = text.indexOf(source);
+    const parts = text.split(/(\n\s*\n)/);
     const fragment = document.createDocumentFragment();
-    fragment.append(text.slice(0, start), math, text.slice(start + source.length));
-    textNode.replaceWith(fragment);
+    let rendered = false;
+
+    for (const part of parts) {
+      const source = part.trim();
+
+      if (!source || !isLikelyBareMath(source)) {
+        fragment.append(part);
+        continue;
+      }
+
+      const math = makeMathElement(source, false, source);
+
+      if (!math) {
+        fragment.append(part);
+        continue;
+      }
+
+      math.classList.add('latexbot-bare');
+      const start = part.indexOf(source);
+      fragment.append(part.slice(0, start), math, part.slice(start + source.length));
+      rendered = true;
+    }
+
+    if (rendered) {
+      textNode.replaceWith(fragment);
+    }
   }
 
   function makeMathElement(source, displayMode, original) {
