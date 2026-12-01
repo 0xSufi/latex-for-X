@@ -24,10 +24,22 @@
 
 - **Just works in the timeline.** Initial posts, replies, infinite scroll, and SPA navigation are handled automatically.
 - **Delimiters optional.** Render familiar `$…$` and `\(...\)` syntax, display math, or math-only posts containing bare LaTeX commands.
-- **Made for X.** Supports both X's current post markup and its legacy `tweetText` containers on `x.com` and `twitter.com`.
 - **Private by design.** KaTeX and every font ship inside the extension. No servers, analytics, account access, or remote rendering.
 - **Careful with text.** Prices, escaped dollars, links, code, composers, and invalid LaTeX stay untouched.
 - **Accessible output.** KaTeX generates MathML alongside the visual formula; hover a formula to see its original source.
+
+## See it on X
+
+<table width="100%">
+  <tr>
+    <th align="center">Discrete logarithm in a post</th>
+    <th align="center">Complex notation in a reply</th>
+  </tr>
+  <tr>
+    <td><img src="screenshot.png" width="100%" alt="LaTeX for X rendering a discrete logarithm formula in a real X post"></td>
+    <td><img src="screenshot2.png" width="100%" alt="LaTeX for X rendering supremum, fraction, infimum, and integral notation in an X reply"></td>
+  </tr>
+</table>
 
 ## Supported syntax
 
