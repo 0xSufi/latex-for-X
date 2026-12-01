@@ -1,0 +1,37 @@
+.latexbot-math {
+  color: inherit;
+  font: inherit;
+}
+
+.latexbot-math .katex {
+  color: inherit;
+  font-size: 1em;
+}
+
+.latexbot-inline {
+  display: inline;
+}
+
+.latexbot-bare {
+  display: block;
+  max-width: 100%;
+  padding: 0.1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.latexbot-display {
+  display: block;
+  max-width: 100%;
+  margin: 0.4em 0;
+  padding: 0.1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  scrollbar-width: thin;
+}
+
+.latexbot-display .katex-display {
+  margin: 0;
+}
